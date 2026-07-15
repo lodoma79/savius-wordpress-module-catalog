@@ -1,0 +1,40 @@
+<!-- Module 03: Full-width product-page hero -->
+<section class="sv-module sv-fullbleed sv-image-band" id="sv-product-hero" aria-labelledby="sv-product-hero-title">
+  <style>
+    #sv-product-hero .sv-hero-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(360px,.85fr);gap:clamp(34px,6vw,100px);align-items:center;min-height:min(760px,84svh)}
+    #sv-product-hero .sv-hero-offers{padding-left:clamp(24px,4vw,58px);border-left:1px solid rgba(121,160,237,.5)}
+    #sv-product-hero .sv-hero-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--sv-line)}
+    #sv-product-hero .sv-hero-row:last-child{border-bottom:0}#sv-product-hero .sv-hero-row strong{color:var(--sv-white)}#sv-product-hero .sv-hero-row s{color:var(--sv-muted)}#sv-product-hero .sv-hero-row b{color:#ffd98e;font-size:22px}
+    #sv-product-hero .sv-offer-bar{grid-template-columns:1fr auto}#sv-product-hero .sv-offer-bar>strong{grid-column:1/-1;grid-row:2}
+    @media(max-width:900px){#sv-product-hero .sv-hero-layout{grid-template-columns:1fr;min-height:0}#sv-product-hero .sv-hero-offers{padding:24px 0 0;border-left:0;border-top:1px solid rgba(121,160,237,.5)}}
+    @media(max-width:520px){#sv-product-hero .sv-offer-bar{grid-template-columns:1fr}#sv-product-hero .sv-offer-bar>strong{grid-column:auto;grid-row:auto}}
+    @media(max-width:480px){#sv-product-hero .sv-hero-row{grid-template-columns:1fr auto}#sv-product-hero .sv-hero-row strong{grid-column:1/-1}}
+  </style>
+  <div class="sv-inner">
+    <div class="sv-hero-layout">
+      <div>
+        <span class="sv-eyebrow">Savius Evaluation launch offer</span>
+        <h1 id="sv-product-hero-title">Trade one Challenge.<br><span class="sv-accent">Open your funded path.</span></h1>
+        <p class="sv-lede">Turn your strategy into a funded opportunity through one focused 30-day Evaluation. Choose Fixed or Trailing drawdown and start at a price built to make your first move easier.</p>
+        <div class="sv-offer-bar">
+          <span class="sv-original-price">Original from <strong>$109</strong></span>
+          <strong>Launch pricing is applied first. Bundle savings stack on top.</strong>
+          <span class="sv-offer-price">Now from $79</span>
+        </div>
+        <div class="sv-actions">
+          <a class="sv-button sv-primary" href="https://app.savius.com/register">Secure your launch price &rarr;</a>
+          <a class="sv-button" href="#sv-pricing">Compare all four products</a>
+        </div>
+        <p class="sv-small" style="margin:18px 0 0">Trading takes place on simulated accounts. Final terms are confirmed at sign-up.</p>
+      </div>
+      <div class="sv-hero-offers" aria-label="Savius Evaluation launch prices">
+        <span class="sv-kicker">Original price &rarr; launch price</span>
+        <div class="sv-hero-row"><strong>50K Trailing</strong><s>$119</s><b>$89</b></div>
+        <div class="sv-hero-row"><strong>50K Fixed</strong><s>$109</s><b>$79</b></div>
+        <div class="sv-hero-row"><strong>100K Trailing</strong><s>$179</s><b>$119</b></div>
+        <div class="sv-hero-row"><strong>100K Fixed</strong><s>$159</s><b>$109</b></div>
+        <div class="sv-tag-row"><span class="sv-tag sv-green">5-pack: extra 10% off</span><span class="sv-tag sv-green">10-pack: extra 20% off</span><span class="sv-tag sv-amber">$0 funded activation</span></div>
+      </div>
+    </div>
+  </div>
+</section>

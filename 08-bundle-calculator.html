@@ -1,0 +1,64 @@
+<!-- Module 08: Interactive launch-plus-bundle calculator -->
+<section class="sv-module sv-fullbleed sv-deep" id="sv-bundle-calc" aria-labelledby="sv-bundle-title">
+  <style>
+    #sv-bundle-calc .sv-calc-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(320px,1.2fr);gap:20px;align-items:stretch}
+    #sv-bundle-calc .sv-fields{display:grid;gap:16px}#sv-bundle-calc label{display:block;margin-bottom:7px;color:var(--sv-muted);font-size:12px;font-weight:600;text-transform:uppercase}
+    #sv-bundle-calc .sv-qty{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+    #sv-bundle-calc .sv-result{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+    #sv-bundle-calc .sv-result div{min-width:0;padding:18px;border:1px solid var(--sv-line-blue);border-radius:var(--sv-radius);background:rgba(11,28,57,.8)}
+    #sv-bundle-calc .sv-result b{display:block;color:var(--sv-white);font-size:clamp(24px,3vw,34px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+    @media(max-width:760px){#sv-bundle-calc .sv-calc-layout{grid-template-columns:1fr}}
+    @media(max-width:480px){#sv-bundle-calc .sv-result,#sv-bundle-calc .sv-qty{grid-template-columns:1fr}}
+  </style>
+  <div class="sv-inner">
+    <header class="sv-section-head">
+      <span class="sv-eyebrow">Launch savings that stack</span>
+      <h2 id="sv-bundle-title">Your launch price drops first. <span class="sv-accent">Your bundle discount comes next.</span></h2>
+      <p class="sv-lede">Select one of the four products and see the exact price after the public 5-pack or 10-pack saving is applied to the already reduced launch price.</p>
+    </header>
+    <div class="sv-calc-layout">
+      <div class="sv-card sv-fields">
+        <div><label for="sv-bundle-sku">Product</label><select id="sv-bundle-sku"><option value="89" data-original="119">50K Trailing - launch $89 (was $119)</option><option value="79" data-original="109">50K Fixed - launch $79 (was $109)</option><option value="119" data-original="179">100K Trailing - launch $119 (was $179)</option><option value="109" data-original="159">100K Fixed - launch $109 (was $159)</option></select></div>
+        <div><label>Bundle size</label><div class="sv-qty" role="group" aria-label="Bundle size"><button type="button" data-qty="1" aria-pressed="true">1 account</button><button type="button" data-qty="5" aria-pressed="false">5 accounts</button><button type="button" data-qty="10" aria-pressed="false">10 accounts</button></div></div>
+        <div class="sv-callout" style="margin:0"><strong>The savings order matters:</strong> original price &rarr; reduced launch price &rarr; extra 10% or 20% bundle discount.</div>
+        <p class="sv-small" style="margin:0">Bundle discounts apply to the entry fee only. Funded activation remains $0.</p>
+      </div>
+      <div class="sv-card sv-featured">
+        <span class="sv-kicker">Your selected offer</span>
+        <h3 id="sv-bundle-summary">1 x 50K Trailing</h3>
+        <div class="sv-result" aria-live="polite">
+          <div><span class="sv-kicker">Original per account</span><b id="sv-bundle-original" class="sv-strike">$119.00</b></div>
+          <div><span class="sv-kicker">Reduced launch price</span><b id="sv-bundle-launch" class="sv-warm">$89.00</b></div>
+          <div><span class="sv-kicker">Extra bundle discount</span><b id="sv-bundle-discount">0%</b></div>
+          <div><span class="sv-kicker">Final price per account</span><b id="sv-bundle-each">$89.00</b></div>
+        </div>
+        <div class="sv-offer-bar" style="grid-template-columns:1fr 1fr;margin-bottom:0">
+          <div><span class="sv-kicker">Bundle total</span><strong id="sv-bundle-total" class="sv-offer-price">$89.00</strong></div>
+          <div><span class="sv-kicker">Total saved vs original</span><strong id="sv-bundle-save" class="sv-offer-price">$30.00</strong></div>
+        </div>
+        <div class="sv-actions"><a class="sv-button sv-primary" href="https://app.savius.com/register">Build your lower-priced bundle &rarr;</a></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function(){
+      var root=document.getElementById('sv-bundle-calc');if(!root)return;
+      var sku=root.querySelector('#sv-bundle-sku');var buttons=root.querySelectorAll('[data-qty]');var qty=1;
+      var names=['50K Trailing','50K Fixed','100K Trailing','100K Fixed'];
+      function money(n){return '$'+n.toFixed(2)}
+      function render(){
+        var selected=sku.options[sku.selectedIndex];var launch=Number(selected.value);var original=Number(selected.dataset.original);var discount=qty>=10?0.20:(qty>=5?0.10:0);var each=launch*(1-discount);var total=each*qty;var saved=(original*qty)-total;
+        root.querySelector('#sv-bundle-summary').textContent=qty+' x '+names[sku.selectedIndex];
+        root.querySelector('#sv-bundle-original').textContent=money(original);
+        root.querySelector('#sv-bundle-launch').textContent=money(launch);
+        root.querySelector('#sv-bundle-discount').textContent=Math.round(discount*100)+'%';
+        root.querySelector('#sv-bundle-each').textContent=money(each);
+        root.querySelector('#sv-bundle-total').textContent=money(total);
+        root.querySelector('#sv-bundle-save').textContent=money(saved);
+      }
+      sku.addEventListener('change',render);
+      buttons.forEach(function(button){button.addEventListener('click',function(){qty=Number(button.dataset.qty);buttons.forEach(function(item){item.setAttribute('aria-pressed',String(item===button))});render()})});
+      render();
+    })();
+  </script>
+</section>

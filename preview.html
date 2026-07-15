@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Savius Module Preview</title>
+  <style>html,body{margin:0;min-height:100%;background:#0a111e;color:#fff;font-family:Inter,system-ui,sans-serif}#loading{display:grid;min-height:100vh;place-items:center;padding:24px;text-align:center}</style>
+</head>
+<body>
+  <div id="loading">Loading the full-width Savius module preview...</div>
+  <script>
+    (function(){
+      var file=new URLSearchParams(location.search).get('module')||'03-product-hero.html';
+      var allowed=/^(?:0[1-9]|1[0-9]|2[0-3])-[a-z0-9-]+\.html$/;
+      if(!allowed.test(file)){document.getElementById('loading').textContent='This module name is not available.';return}
+      Promise.all([fetch('00-savius-design-foundation.html').then(function(r){if(!r.ok)throw new Error();return r.text()}),fetch(file).then(function(r){if(!r.ok)throw new Error();return r.text()})]).then(function(parts){
+        document.open();
+        document.write('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Savius - '+file+'</title>'+parts[0]+'</head><body style="margin:0;background:#0a111e">'+parts[1]+'</body></html>');
+        document.close();
+      }).catch(function(){document.getElementById('loading').textContent='Start the local preview server to load this module.'});
+    })();
+  </script>
+</body>
+</html>
